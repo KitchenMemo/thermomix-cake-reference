@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermomix Cake Reference: Types, Models, Fixes, Storage</title>
+<meta name="description" content="Sortable, filterable lookup tables for Thermomix cake baking: cake styles, TM31/TM5/TM6/TM7 comparison, troubleshooting, frosting fixes and storage times.">
+<style>
+  :root{
+    --bg:#fbfaf7; --card:#ffffff; --ink:#1f2933; --muted:#5f6b76; --line:#e3ded4;
+    --accent:#b4532a; --accent-soft:#fbeee6; --ok:#2f7d4f; --ok-soft:#e5f3ea;
+    --warn:#a46a00; --warn-soft:#fdf3dc; --hard:#a8322d; --hard-soft:#fbe7e5;
+    --ext:#4a5a8a; --ext-soft:#e8ecf7;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#15171a; --card:#1d2024; --ink:#e8e6e1; --muted:#9aa4ae; --line:#2f343a;
+      --accent:#f0905f; --accent-soft:#2c2019; --ok:#6fc08e; --ok-soft:#1a2b21;
+      --warn:#e0b04a; --warn-soft:#2d2514; --hard:#ee8a84; --hard-soft:#331d1c;
+      --ext:#9fb0e6; --ext-soft:#1f2538;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px 56px}
+  header{padding:28px 0 12px}
+  h1{font-size:1.75rem;line-height:1.2;margin:0 0 6px}
+  h2{font-size:1.2rem;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0}
+  .source{font-size:.9rem;color:var(--muted);margin:10px 0 0}
+  a{color:var(--accent)}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap}
+  nav a{font-size:.85rem;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  nav a:hover,nav a:focus{border-color:var(--accent);color:var(--accent)}
+  section{margin-top:28px;scroll-margin-top:56px}
+  .note{color:var(--muted);font-size:.85rem;margin:2px 0 10px}
+  .callout{background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 18px;margin-top:20px}
+  .callout h2{margin-bottom:6px}
+  .callout ul{margin:0;padding-left:20px}
+  .callout li{margin:3px 0}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .tools input,.tools select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+  .tools input[type=search]{flex:1 1 220px;min-width:180px}
+  .count{font-size:.85rem;color:var(--muted);margin-left:auto}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:640px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--card);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);white-space:nowrap;position:sticky;top:0}
+  th[aria-sort]{cursor:pointer;user-select:none}
+  th[aria-sort]::after{content:" \2195";opacity:.35}
+  th[aria-sort="ascending"]::after{content:" \25B2";opacity:1;color:var(--accent)}
+  th[aria-sort="descending"]::after{content:" \25BC";opacity:1;color:var(--accent)}
+  th:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--accent-soft)}
+  tr[hidden]{display:none}
+  td:first-child{font-weight:600}
+  .pill,.tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:600;white-space:nowrap}
+  .easy{background:var(--ok-soft);color:var(--ok)}
+  .medium{background:var(--warn-soft);color:var(--warn)}
+  .hard{background:var(--hard-soft);color:var(--hard)}
+  .art{background:var(--accent-soft);color:var(--accent)}
+  .ext{background:var(--ext-soft);color:var(--ext)}
+  .empty{display:none;padding:14px;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 18px}
+  .box h3{margin:0 0 6px;font-size:1rem}
+  .box ul,.box ol{margin:0;padding-left:20px}
+  .box li{margin:3px 0}
+  .warnbox{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:10px 16px;margin:10px 0 0;font-size:.92rem}
+  footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+  @media print{nav,.tools{display:none}body{background:#fff}.tablewrap{overflow:visible}th{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Thermomix Cake Reference</h1>
+  <p class="sub">Lookup tables for cake style, model compatibility, troubleshooting, frosting fixes and storage. Click any column header to sort; use the search and filters to narrow rows.</p>
+  <p class="source">Data compiled from and expanded on this <a href="https://kitchenmemo.com/thermomix-cake-recipes/">Thermomix cake recipes guide with model tips and fixes</a>.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#quick">Quick reference</a>
+  <a href="#cakes">Cake finder</a>
+  <a href="#models">Model compatibility</a>
+  <a href="#fixes">Troubleshooting</a>
+  <a href="#variations">Variations &amp; swaps</a>
+  <a href="#frosting">Frosting fixes</a>
+  <a href="#storage">Storage</a>
+  <a href="#checklists">Checklists</a>
+</nav>
+
+<div class="callout" id="quick">
+  <h2>Quick reference</h2>
+  <ul>
+    <li><strong>Division of labour:</strong> the Thermomix weighs, mixes, melts and whips; the oven bakes and sets the cake.</li>
+    <li><strong>Bowl maximum:</strong> TM31 = 2.0 L; TM5, TM6, TM7 = 2.2 L. These are manufacturer maximums, not recommended batter fill levels.</li>
+    <li><strong>Small raising-agent amounts:</strong> TM31 and TM5 weigh in 5 g steps. Use a separate fine-resolution scale when a recipe needs less.</li>
+    <li><strong>Texture killers:</strong> overmixing after flour, undermixing, ingredient temperature, excess raising agent, wrong bake time.</li>
+    <li><strong>Doneness:</strong> use several cues (set edges, springy centre, clean skewer). No single internal temperature fits every formula.</li>
+    <li><strong>Doubling a recipe:</strong> do not just multiply by two. Re-check bowl capacity, batter depth, mixing performance and tin size.</li>
+    <li><strong>Perishable fillings or frosting:</strong> no more than 2 hours at room temperature (1 hour above 32&nbsp;&deg;C / 90&nbsp;&deg;F).</li>
+  </ul>
+</div>
+
+<section id="cakes">
+  <h2>Cake finder</h2>
+  <p class="note">Rows tagged <span class="tag art">Source guide</span> come from the compiled guide (the "Layers" column is general guidance). Rows tagged <span class="tag ext">Extended</span> are added general baking guidance and have not been tested on a Thermomix by the guide's author.</p>
+  <div class="tools">
+    <input type="search" placeholder="Search cakes, textures, uses (e.g. moist, birthday, gluten)" aria-label="Search cakes" data-search-for="cake-table">
+    <select aria-label="Filter by difficulty" data-filter-for="cake-table" data-attr="level">
+      <option value="">Any difficulty</option>
+      <option value="easy">Easy / Easy&ndash;medium</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Medium&ndash;high / High</option>
+    </select>
+    <select aria-label="Filter by layer suitability" data-filter-for="cake-table" data-attr="layers">
+      <option value="">Any layer suitability</option>
+      <option value="yes">Layers: Yes</option>
+      <option value="care">Layers: With care</option>
+      <option value="no">Layers: No</option>
+    </select>
+    <select aria-label="Filter by source" data-filter-for="cake-table" data-attr="src">
+      <option value="">All sources</option>
+      <option value="guide">Source guide only</option>
+      <option value="extended">Extended only</option>
+    </select>
+    <span class="count" id="cake-table-count" aria-live="polite"></span>
+  </div>
+  <div class="tablewrap">
+    <table id="cake-table">
+      <thead><tr>
+        <th>Cake style</th><th>Best for</th><th>Texture</th><th data-type="num">Difficulty</th><th>How structure forms</th><th>Layers</th><th>Source</th>
+      </tr></thead>
+      <tbody>
+        <tr data-level="hard" data-layers="yes" data-src="guide"><td>Sponge</td><td>Birthday and layered cakes</td><td>Light and airy</td><td data-sort="4"><span class="pill hard">Medium&ndash;high</span></td><td>Whipped eggs (butterfly whisk only if suitable for your model)</td><td>Yes</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-level="medium" data-layers="yes" data-src="guide"><td>Vanilla butter</td><td>Everyday baking; base for variations</td><td>Tender and soft</td><td data-sort="3"><span class="pill medium">Medium</span></td><td>Creamed fat and sugar</td><td>Yes</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-level="medium" data-layers="yes" data-src="guide"><td>Chocolate</td><td>Chocolate desserts</td><td>Rich and moist</td><td data-sort="3"><span class="pill medium">Medium</span></td><td>Vanilla-style base with cocoa; dry/liquid balance adjusted</td><td>Yes</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-level="medium" data-layers="care" data-src="guide"><td>Carrot (with pineapple)</td><td>Fruit and vegetable cakes</td><td>Moist and substantial</td><td data-sort="3"><span class="pill medium">Medium</span></td><td>Prepared carrot and pineapple add moisture and solids</td><td>With care</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-level="medium" data-layers="care" data-src="guide"><td>Hummingbird (with pineapple)</td><td>Fruit and vegetable cakes</td><td>Moist and substantial</td><td data-sort="3"><span class="pill medium">Medium</span></td><td>Banana, pineapple and other recipe-specific ingredients</td><td>With care</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-level="easy" data-layers="care" data-src="guide"><td>Apple</td><td>Everyday fruit cake</td><td>Soft and moist</td><td data-sort="2"><span class="pill easy">Easy&ndash;medium</span></td><td>Prepared apple; variety and cut size change the crumb</td><td>With care</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-level="medium" data-layers="yes" data-src="guide"><td>Ricotta / mud</td><td>Rich dessert cakes</td><td>Close and rich</td><td data-sort="3"><span class="pill medium">Medium</span></td><td>Dense, fat-rich structure</td><td>Yes</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-level="hard" data-layers="care" data-src="guide"><td>Gluten-free</td><td>Gluten-free baking</td><td>Depends on flour blend</td><td data-sort="4"><span class="pill hard">Medium&ndash;high</span></td><td>Tested gluten-free flour blend plus binders; may need liquid and resting changes</td><td>With care</td><td><span class="tag art">Source guide</span></td></tr>
+
+        <tr data-level="easy" data-layers="care" data-src="extended"><td>Oil-based (e.g. olive oil)</td><td>Moist crumb as the priority</td><td>Moist and soft</td><td data-sort="2"><span class="pill easy">Easy&ndash;medium</span></td><td>Oil and liquid instead of creamed fat</td><td>With care</td><td><span class="tag ext">Extended</span></td></tr>
+        <tr data-level="easy" data-layers="care" data-src="extended"><td>Banana</td><td>Using ripe bananas</td><td>Moist and soft</td><td data-sort="1"><span class="pill easy">Easy</span></td><td>Mashed fruit plus raising agent</td><td>With care</td><td><span class="tag ext">Extended</span></td></tr>
+        <tr data-level="easy" data-layers="care" data-src="extended"><td>Yoghurt</td><td>Quick everyday cake</td><td>Moist and tender</td><td data-sort="1"><span class="pill easy">Easy</span></td><td>Yoghurt and oil as fat and liquid</td><td>With care</td><td><span class="tag ext">Extended</span></td></tr>
+        <tr data-level="easy" data-layers="no" data-src="extended"><td>Lemon drizzle (loaf)</td><td>Tea-time loaf</td><td>Moist and tangy</td><td data-sort="2"><span class="pill easy">Easy&ndash;medium</span></td><td>Creamed batter soaked with syrup after baking</td><td>No</td><td><span class="tag ext">Extended</span></td></tr>
+        <tr data-level="medium" data-layers="care" data-src="extended"><td>Pound</td><td>Dense buttery loaf</td><td>Dense and buttery</td><td data-sort="3"><span class="pill medium">Medium</span></td><td>Creamed fat and sugar with little added raising agent</td><td>With care</td><td><span class="tag ext">Extended</span></td></tr>
+        <tr data-level="medium" data-layers="yes" data-src="extended"><td>Red velvet</td><td>Layer cakes with cream cheese frosting</td><td>Soft and tender</td><td data-sort="3"><span class="pill medium">Medium</span></td><td>Cocoa-balanced butter-style batter with a tangy liquid</td><td>Yes</td><td><span class="tag ext">Extended</span></td></tr>
+        <tr data-level="medium" data-layers="yes" data-src="extended"><td>Coffee and walnut</td><td>Layer cakes</td><td>Moist and nutty</td><td data-sort="3"><span class="pill medium">Medium</span></td><td>Creamed batter with coffee and chopped nuts</td><td>Yes</td><td><span class="tag ext">Extended</span></td></tr>
+        <tr data-level="hard" data-layers="care" data-src="extended"><td>Chiffon</td><td>Very light cakes</td><td>Very light and airy</td><td data-sort="5"><span class="pill hard">High</span></td><td>Oil-based batter folded with whipped egg whites</td><td>With care</td><td><span class="tag ext">Extended</span></td></tr>
+        <tr data-level="hard" data-layers="yes" data-src="extended"><td>Genoise</td><td>Classic layered cakes</td><td>Light, often soaked with syrup</td><td data-sort="5"><span class="pill hard">High</span></td><td>Whole eggs whipped for volume</td><td>Yes</td><td><span class="tag ext">Extended</span></td></tr>
+        <tr data-level="medium" data-layers="no" data-src="extended"><td>Flourless chocolate</td><td>Dense gluten-free dessert (check all ingredients)</td><td>Dense and fudgy</td><td data-sort="3"><span class="pill medium">Medium</span></td><td>Eggs and chocolate; no flour</td><td>No</td><td><span class="tag ext">Extended</span></td></tr>
+      </tbody>
+    </table>
+    <div class="empty" id="cake-table-empty">No cakes match these filters.</div>
+  </div>
+</section>
+
+<section id="models">
+  <h2>Model compatibility: TM31 / TM5 / TM6 / TM7</h2>
+  <p class="note">Manufacturer-stated specifications relevant to cake baking. Always check your model's manual and the recipe's listed compatibility before changing batch size or settings.</p>
+  <div class="tools">
+    <input type="search" placeholder="Search models" aria-label="Search models" data-search-for="model-table">
+  </div>
+  <div class="tablewrap">
+    <table id="model-table">
+      <thead><tr>
+        <th>Model</th><th data-type="num">Max bowl (L)</th><th data-type="num">Max temp (&deg;C)</th><th>Temperature detail</th><th data-type="num">Scale step (g)</th><th>Recipe interface</th><th>Main cake consideration</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>TM31</td><td data-sort="2.0">2.0</td><td data-sort="100">100</td><td>Up to 100&nbsp;&deg;C selectable, plus Varoma mode</td><td data-sort="5">5 below 100 g; 10 above</td><td>Manual controls</td><td>Smaller capacity; less precise small-quantity weighing. Use a fine scale for baking powder or bicarbonate of soda.</td></tr>
+        <tr><td>TM5</td><td data-sort="2.2">2.2</td><td data-sort="120">120</td><td>Up to 120&nbsp;&deg;C</td><td data-sort="5">5</td><td>Touchscreen and selector</td><td>Check batch capacity and settings. 5 g steps affect small raising-agent amounts.</td></tr>
+        <tr><td>TM6</td><td data-sort="2.2">2.2</td><td data-sort="120">120</td><td>Up to 120&nbsp;&deg;C, plus recipe-restricted High Temperature Mode</td><td data-sort="1">1</td><td>Touchscreen and selector</td><td>Check that the recipe's functions are compatible.</td></tr>
+        <tr><td>TM7</td><td data-sort="2.2">2.2</td><td data-sort="160">160</td><td>Up to 160&nbsp;&deg;C through specific modes</td><td data-sort="1">~1</td><td>10-inch touchscreen</td><td>Check recipe and accessory compatibility.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warnbox"><strong>Transferring recipes:</strong> TM5/TM6 recipes can sometimes be used on a TM31 but not automatically. Check quantities, bowl capacity, settings and accessories first, because some later-model recipes depend on features the TM31 lacks.</div>
+</section>
+
+<section id="fixes">
+  <h2>Troubleshooting lookup</h2>
+  <p class="note">Search by symptom (e.g. sunk, dry, sticking). Rows tagged Extended are general baking guidance.</p>
+  <div class="tools">
+    <input type="search" placeholder="Search symptoms or causes" aria-label="Search troubleshooting" data-search-for="fix-table">
+    <select aria-label="Filter by source" data-filter-for="fix-table" data-attr="src">
+      <option value="">All sources</option>
+      <option value="guide">Source guide only</option>
+      <option value="extended">Extended only</option>
+    </select>
+    <span class="count" id="fix-table-count" aria-live="polite"></span>
+  </div>
+  <div class="tablewrap">
+    <table id="fix-table">
+      <thead><tr>
+        <th>Symptom</th><th>Possible cause</th><th>Practical fix</th><th>Prevention</th><th>Source</th>
+      </tr></thead>
+      <tbody>
+        <tr data-src="guide"><td>Dense and gummy</td><td>Overmixing, undermixing or poor incorporation</td><td>Check the batter and the recipe's mixing order</td><td>Mix until evenly combined, using the setting the recipe specifies</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-src="guide"><td>Sunk in the centre</td><td>Underbaking or excess raising agent</td><td>Check doneness and ingredient quantities</td><td>Use a verified formula and the correct tin</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-src="guide"><td>Dry and crumbly</td><td>Overbaking or too much flour</td><td>Review measurements and bake time</td><td>Weigh ingredients; monitor oven performance</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-src="guide"><td>Flour pockets at the bottom</td><td>Incomplete incorporation (batter or flour left beneath the blades)</td><td>Scrape and inspect the bowl before transferring</td><td>Check the bowl thoroughly, including under the blades</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-src="guide"><td>Uneven rise</td><td>Oven hot spots or uneven batter distribution</td><td>Check the oven and tin position</td><td>Spread batter evenly in the tin</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-src="guide"><td>Sticking to the tin</td><td>Inadequate preparation or unsuitable release timing</td><td>Follow the recipe's cooling and release instructions</td><td>Grease and line the tin appropriately</td><td><span class="tag art">Source guide</span></td></tr>
+        <tr data-src="extended"><td>Domed, cracked top</td><td>Oven too hot or tin overfilled</td><td>Lower the oven temperature next time; check tin size</td><td>Verify oven temperature with a thermometer</td><td><span class="tag ext">Extended</span></td></tr>
+        <tr data-src="extended"><td>Top browns, centre stays raw</td><td>Oven too hot, or batter too deep for the tin</td><td>Lower the temperature; cover the top loosely if browning early</td><td>Match tin dimensions to the recipe</td><td><span class="tag ext">Extended</span></td></tr>
+        <tr data-src="extended"><td>Heavy, greasy crumb</td><td>Too much fat, or fat not properly incorporated</td><td>Re-check the weighed quantities</td><td>Weigh fat; follow the specified butter temperature</td><td><span class="tag ext">Extended</span></td></tr>
+      </tbody>
+    </table>
+    <div class="empty" id="fix-table-empty">No rows match.</div>
+  </div>
+  <div class="warnbox"><strong>Thermomix-specific causes worth testing (not established faults):</strong> batter or flour left beneath the blades; excessive speed after adding flour; a batch too large for the mixing process; small raising-agent quantities measured on a 5 g scale. High altitude and humidity can also change baking conditions, so record location, oven conditions and ingredient weights before adjusting a formula.</div>
+</section>
+
+<section id="variations">
+  <h2>Variations &amp; ingredient swaps</h2>
+  <p class="note">Treat each variation as its own recipe: do not assume the vanilla base's baking time carries over.</p>
+  <div class="grid2">
+    <div>
+      <h3 style="margin:0 0 6px;font-size:1rem">Variations from a vanilla base</h3>
+      <div class="tablewrap">
+        <table id="var-table">
+          <thead><tr><th>Variation</th><th>Change from base</th><th>Consider</th></tr></thead>
+          <tbody>
+            <tr><td>Chocolate</td><td>Add cocoa; adjust dry and liquid balance</td><td>Cocoa changes dry-ingredient balance and flavour</td></tr>
+            <tr><td>Carrot with pineapple</td><td>Add prepared carrot and pineapple</td><td>Extra moisture and solids affect the crumb</td></tr>
+            <tr><td>Hummingbird with pineapple</td><td>Add banana, pineapple, other recipe-specific items</td><td>Fruit preparation and moisture</td></tr>
+            <tr><td>Apple</td><td>Add prepared apple in the chosen cut size</td><td>Variety and cut size influence texture</td></tr>
+            <tr><td>Gluten-free chocolate</td><td>Gluten-free flour formulation plus cocoa</td><td>Blend and moisture absorption affect structure</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin:0 0 6px;font-size:1rem">Swaps</h3>
+      <div class="tablewrap">
+        <table id="swap-table">
+          <thead><tr><th>Swap</th><th>Ratio</th><th>What changes</th><th>Suits</th></tr></thead>
+          <tbody>
+            <tr><td>Butter &rarr; oil</td><td>Depends on the tested formula</td><td>Flavour, aeration, crumb texture</td><td>Vanilla, chocolate</td></tr>
+            <tr><td>Plain flour &rarr; gluten-free blend</td><td>Depends on the specific blend</td><td>Moisture absorption, structure</td><td>Gluten-free chocolate and vanilla</td></tr>
+            <tr><td>Reduced sugar</td><td>Depends on the original recipe</td><td>Sweetness, tenderness, browning, moisture</td><td>Selected everyday cakes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:10px">To test a swap fairly, bake the original and adapted cakes in the same tin under the same conditions and compare crumb, moisture and height.</p>
+</section>
+
+<section id="frosting">
+  <h2>Frosting fixes</h2>
+  <p class="note">Buttercream, cream cheese frosting and ganache can all be made in the bowl. Speeds and times follow each individual recipe; there is no universal setting.</p>
+  <div class="tablewrap">
+    <table id="frost-table">
+      <thead><tr><th>Problem</th><th>Check first</th></tr></thead>
+      <tbody>
+        <tr><td>Too soft</td><td>Ingredient temperature; follow the recipe's chilling or consistency adjustment</td></tr>
+        <tr><td>Split</td><td>Temperature and the order of incorporation</td></tr>
+        <tr><td>Grainy</td><td>Whether the sugar is fine enough and fully incorporated</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="storage">
+  <h2>Storage guide</h2>
+  <p class="note">General reference periods, not controlled test results. Storage depends on recipe, moisture, frosting and filling.</p>
+  <div class="tools">
+    <input type="search" placeholder="Search storage (e.g. cream cheese, freezer)" aria-label="Search storage" data-search-for="store-table">
+  </div>
+  <div class="tablewrap">
+    <table id="store-table">
+      <thead><tr><th>Cake type</th><th>Room temperature</th><th>Refrigerator</th><th>Freezer</th></tr></thead>
+      <tbody>
+        <tr><td>Plain, unfrosted</td><td>Often 2&ndash;3 days, well covered</td><td>Up to about 1 week, depending on recipe</td><td>Quality commonly best within 3&ndash;4 months</td></tr>
+        <tr><td>Buttercream</td><td>Depends on buttercream formulation and room temperature</td><td>Up to about 1 week, depending on ingredients</td><td>Freezing may affect icing texture</td></tr>
+        <tr><td>Cream cheese or mascarpone</td><td>Keep refrigerated</td><td>Around 3&ndash;4 days as a general guide</td><td>Texture may change after freezing</td></tr>
+        <tr><td>Whipped cream or custard filling</td><td>Keep refrigerated</td><td>Follow filling-specific guidance</td><td>Depends on the formulation</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warnbox"><strong>Two-hour rule:</strong> food needing refrigeration should not stay at room temperature for more than 2 hours, or 1 hour above 32&nbsp;&deg;C (90&nbsp;&deg;F). Cool cake completely before wrapping; thaw frozen cake covered in the refrigerator. Discard cake showing mould or other spoilage; do not rely on appearance or smell alone.</div>
+</section>
+
+<section id="checklists">
+  <h2>Checklists</h2>
+  <div class="grid2" style="margin-top:8px">
+    <div class="box">
+      <h3>Before you mix</h3>
+      <ul>
+        <li>Recipe lists compatibility with your Thermomix model</li>
+        <li>Batch fits the bowl (max is not a fill target)</li>
+        <li>Small raising-agent amounts weighed on a fine scale if needed</li>
+        <li>Baking powder within its recommended use period</li>
+        <li>Butter and eggs at the temperature the recipe specifies</li>
+        <li>Tin dimensions match the recipe</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Doneness cues (use more than one)</h3>
+      <ul>
+        <li>Edges look set and may pull slightly from the tin</li>
+        <li>Centre springs back gently when pressed</li>
+        <li>Skewer comes out without wet raw batter</li>
+        <li>Surface looks as expected for that cake</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Before transferring batter</h3>
+      <ul>
+        <li>Stop mixing once flour is evenly incorporated</li>
+        <li>Scrape the bowl and inspect under the blades</li>
+        <li>Spread evenly in the prepared tin</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Scaling up</h3>
+      <ul>
+        <li>Do not simply double: check bowl capacity first</li>
+        <li>Check mixing performance with the larger volume</li>
+        <li>Check tin size and batter depth; adjust bake time accordingly</li>
+        <li>A separately tested larger batch beats automatic scaling</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warnbox"><strong>Can it bake in the machine?</strong> The Thermomix can steam suitable cake or pudding recipes in the Varoma, but that is not conventional oven baking. For a baked crust, use an oven.</div>
+</section>
+
+<footer>
+  Rows tagged "Extended" and the Layers column are general baking guidance, not controlled Thermomix test results. Model specifications are manufacturer-stated; verify against your model's manual.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  function cellValue(td, numeric) {
+    var v = td.getAttribute('data-sort');
+    if (v === null) v = td.textContent.trim();
+    return numeric ? parseFloat(v) : v.toLowerCase();
+  }
+
+  function applyFilters(table) {
+    var searchEl = document.querySelector('[data-search-for="' + table.id + '"]');
+    var q = searchEl ? searchEl.value.toLowerCase().trim() : '';
+    var selects = document.querySelectorAll('[data-filter-for="' + table.id + '"]');
+    var rows = table.tBodies[0].rows, shown = 0, i, j;
+    for (i = 0; i < rows.length; i++) {
+      var ok = rows[i].textContent.toLowerCase().indexOf(q) !== -1;
+      for (j = 0; j < selects.length; j++) {
+        var s = selects[j];
+        if (s.value && rows[i].getAttribute('data-' + s.getAttribute('data-attr')) !== s.value) ok = false;
+      }
+      rows[i].hidden = !ok;
+      if (ok) shown++;
+    }
+    var count = document.getElementById(table.id + '-count');
+    if (count) count.textContent = shown + ' of ' + rows.length + ' shown';
+    var empty = document.getElementById(table.id + '-empty');
+    if (empty) empty.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  function makeSortable(table) {
+    var ths = table.tHead.rows[0].cells;
+    Array.prototype.forEach.call(ths, function (th, idx) {
+      th.setAttribute('aria-sort', 'none');
+      th.setAttribute('role', 'button');
+      th.tabIndex = 0;
+      function sort() {
+        var numeric = th.getAttribute('data-type') === 'num';
+        var dir = th.getAttribute('data-dir') === 'asc' ? 'desc' : 'asc';
+        Array.prototype.forEach.call(ths, function (h) {
+          h.removeAttribute('data-dir');
+          h.setAttribute('aria-sort', 'none');
+        });
+        th.setAttribute('data-dir', dir);
+        th.setAttribute('aria-sort', dir === 'asc' ? 'ascending' : 'descending');
+        var tbody = table.tBodies[0];
+        var rows = Array.prototype.slice.call(tbody.rows);
+        rows.sort(function (a, b) {
+          var av = cellValue(a.cells[idx], numeric), bv = cellValue(b.cells[idx], numeric);
+          var r = numeric ? av - bv : av.localeCompare(bv, undefined, { numeric: true });
+          return dir === 'asc' ? r : -r;
+        });
+        rows.forEach(function (r) { tbody.appendChild(r); });
+      }
+      th.addEventListener('click', sort);
+      th.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sort(); }
+      });
+    });
+  }
+
+  var tables = document.querySelectorAll('table');
+  Array.prototype.forEach.call(tables, function (t) {
+    makeSortable(t);
+    applyFilters(t);
+  });
+
+  document.addEventListener('input', function (e) {
+    var id = e.target.getAttribute('data-search-for');
+    if (id) applyFilters(document.getElementById(id));
+  });
+  document.addEventListener('change', function (e) {
+    var id = e.target.getAttribute('data-filter-for');
+    if (id) applyFilters(document.getElementById(id));
+  });
+})();
+</script>
+</body>
+</html>
